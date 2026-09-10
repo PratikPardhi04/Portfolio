@@ -1,0 +1,14 @@
+{
+  "name": "pratik-pardhi-portfolio",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Developer portfolio of Pratik Pardhi with GitHub work archive, animated walking pet companion, and Groq-powered AI assistant.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
