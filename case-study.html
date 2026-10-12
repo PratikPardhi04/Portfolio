@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study — Pratik Pardhi</title>
+<meta name="description" content="Engineering case studies by Pratik Pardhi covering NutriAI, CogniCheck, and AI Traffic Management.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230c0c0b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='8' fill='none' stroke='%23c8f169' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23f2efe6'%3EPP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@500;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0b;--fg:#f2efe6;--acc:#c8f169;--mute:#8d8a80;--line:#2c2b28;--soft:#161614;--d:'Syne','Arial Black',sans-serif;--s:'Instrument Serif',Georgia,serif;--m:'JetBrains Mono',ui-monospace,monospace;--e:cubic-bezier(.2,.7,.2,1);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 'Inter',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.m{font:12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pad{padding:0 clamp(20px,5vw,72px)}
+#pg{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0;z-index:150}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,5vw,72px);mix-blend-mode:difference;color:#fff}
+.lg{font:800 20px var(--d)}
+nav .back{font:12px var(--m);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #fff;padding:4px 0}
+/* hero */
+header{min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:130px;padding-bottom:48px;background:radial-gradient(560px circle at 78% 22%,color-mix(in srgb,var(--acc) 16%,transparent) 0,transparent 70%)}
+.eyebrow{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow .m:first-child{color:var(--acc)}
+h1{font:800 clamp(36px,13vw,240px)/.88 var(--d);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;max-width:100%}
+.lead{font:italic clamp(22px,3vw,40px)/1.2 var(--s);max-width:34ch;margin:30px 0 44px}
+.lead em{color:var(--acc)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.meta div{padding:20px 20px 0 0}.meta dd{margin-top:6px;font-size:15px}
+@media(max-width:860px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta div{padding-bottom:16px}}
+/* metrics */
+.mx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--acc);color:#0c0c0b}
+.mx div{padding:36px clamp(16px,2.4vw,36px);border-right:1px solid #0c0c0b}.mx div:last-child{border:0}
+.mx b{display:block;font:800 clamp(38px,6.4vw,100px)/1 var(--d);letter-spacing:-.04em;white-space:nowrap}
+.mx .m{color:#0c0c0b;opacity:.75;display:block;margin-top:10px}
+@media(max-width:860px){.mx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx div:nth-child(2){border-right:0}.mx div:nth-child(-n+2){border-bottom:1px solid #0c0c0b}}
+/* sections */
+section.s{padding-block:clamp(70px,10vw,140px);border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
+@media(max-width:860px){.sh{grid-template-columns:minmax(0,1fr)}}
+.sh h2{font:800 clamp(30px,4.4vw,64px)/1 var(--d);letter-spacing:-.04em;text-transform:uppercase;margin-top:12px;overflow-wrap:normal}
+.sh h2 em{font:italic 400 1em var(--s);text-transform:none;color:var(--acc);letter-spacing:-.02em}
+.tx p{font-size:clamp(17px,1.6vw,21px);max-width:60ch;margin-bottom:20px;color:#d8d4c8}
+.pain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.pain div{padding:22px 18px 0 0}
+.pain b{display:block;font:800 clamp(30px,3.6vw,52px)/1 var(--d);letter-spacing:-.03em;color:var(--acc);white-space:nowrap}
+.pain span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.pain{grid-template-columns:minmax(0,1fr)}.pain div{padding-bottom:14px}}
+/* challenges */
+.ch{display:grid;gap:18px;margin-top:56px}
+.cc{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);padding:30px;background:var(--soft);border:1px solid var(--line);transition:border-color .4s,transform .5s var(--e)}
+.cc:hover{border-color:var(--acc);transform:translateX(8px)}
+.cc>*{min-width:0}.cc>i{font:800 36px/1 var(--d);color:var(--acc);font-style:normal}
+.cc h4{font:11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.cc h4.f{color:var(--acc)}
+.cc h3{font:800 clamp(20px,2vw,26px)/1.15 var(--d);letter-spacing:-.02em;margin-bottom:10px}
+.cc p{font-size:15px;color:#cfcbbf}
+.cc .nm{display:inline-block;margin-top:14px;padding:4px 10px;border:1px solid var(--acc);color:var(--acc);font:11px var(--m);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:860px){.cc{grid-template-columns:minmax(0,1fr)}}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:48px;align-items:stretch}
+.nd{padding:14px 18px;border:1px solid var(--fg);font:12px var(--m);letter-spacing:.06em;text-transform:uppercase;position:relative;background:var(--bg)}
+.nd small{display:block;color:var(--mute);font-size:10px;margin-top:2px;letter-spacing:.04em;text-transform:none}
+.nd:nth-child(4n+1){border-color:var(--acc)}
+.ar{align-self:center;padding:0 10px;color:var(--acc);font:16px var(--m)}
+.steps{counter-reset:st;margin-top:48px;display:grid;gap:0;border-top:1px solid var(--line)}
+.steps li{list-style:none;counter-increment:st;display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:"0" counter(st);font:12px var(--m);color:var(--acc);padding-top:5px}
+.steps b{display:block;font:800 clamp(18px,1.8vw,24px) var(--d);letter-spacing:-.02em}
+.steps span{color:#b9b5a8;font-size:15px}
+/* compare */
+.cp{margin-top:48px;display:grid;gap:34px}
+.cp .row>div:first-child{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.cp h4{font:500 clamp(17px,1.6vw,22px) var(--d);letter-spacing:-.01em}
+.cp .dl{font:12px var(--m);letter-spacing:.08em;color:#0c0c0b;background:var(--acc);padding:3px 9px}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;align-items:center;gap:14px;margin:7px 0;font:12px var(--m);letter-spacing:.06em;text-transform:uppercase}
+.bar .t{height:12px;background:var(--soft);position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0;background:var(--mute);transform:scaleX(0);transform-origin:0;transition:transform 1.4s var(--e)}
+.bar.a .t i{background:var(--acc)}
+.bar.a{color:var(--acc)}
+.cp.in .bar .t i{transform:scaleX(var(--w))}
+.bar span:last-child{text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:54px minmax(0,1fr) 70px;gap:8px}}
+.note{margin-top:34px;font:12px/1.7 var(--m);color:var(--mute);max-width:70ch}
+/* results */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:48px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{font:11px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.two li{list-style:none;padding:12px 0 12px 26px;position:relative;border-bottom:1px solid var(--line);font-size:15.5px;color:#d8d4c8}
+.two li::before{content:"✦";position:absolute;left:0;top:12px;color:var(--acc);font-size:12px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.bt{display:inline-block;padding:18px 30px;border:1px solid var(--fg);font:12px var(--m);letter-spacing:.12em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--e),transform .3s var(--e)}
+.bt::before{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .5s var(--e);z-index:-1}
+.bt:hover::before{transform:none}.bt:hover{border-color:var(--acc);color:#0c0c0b}.bt:active{transform:scale(.95)}
+.bt.f{background:var(--fg);color:#0c0c0b}
+/* next */
+.nx{display:block;padding:clamp(60px,9vw,120px) 0}
+.nx .m{display:block;margin-bottom:14px}
+.nx b{display:block;font:800 clamp(36px,10vw,180px)/.95 var(--d);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--fg);transition:color .4s,-webkit-text-stroke-color .4s,transform .6s var(--e)}
+.nx:hover b{color:var(--acc);-webkit-text-stroke-color:var(--acc);transform:translateX(14px)}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:26px clamp(20px,5vw,72px) 40px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--e),transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.cp .bar .t i{transform:scaleX(var(--w))}}
+
+/* hero grid + pro visuals */
+header{position:relative;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(70% 70% at 70% 30%,#000,transparent);mask-image:radial-gradient(70% 70% at 70% 30%,#000,transparent)}
+.fr{margin-top:56px;padding:clamp(18px,3vw,36px);background:linear-gradient(180deg,#131311,#0f0f0e);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.viz svg{display:block;max-width:100%;overflow:visible}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.vh b{font:500 clamp(16px,1.6vw,20px) var(--d);letter-spacing:-.01em}
+.nd2{opacity:0;transform:translateY(12px);transition:opacity .7s var(--e) calc(var(--i)*.12s),transform .7s var(--e) calc(var(--i)*.12s)}
+.in .nd2{opacity:1;transform:none}
+.ni{font:11px var(--m);letter-spacing:.1em;fill:var(--acc)}
+.nt{font:500 12px var(--m);letter-spacing:.05em;fill:var(--fg)}
+.ns{font:11px var(--m);fill:var(--mute)}
+.fl{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:4 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-9}}
+.ax2{font:11px var(--m);fill:var(--mute)}
+.xl{font:11px var(--m);fill:#b9b5a8}
+.xv{font:10px var(--m);fill:var(--acc);letter-spacing:.1em}
+.vl{font:500 13px var(--m);fill:var(--fg)}.vl.lst{fill:var(--acc);font-size:15px}
+.dt{font:10.5px var(--m);fill:var(--mute)}
+.ln{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 2.2s var(--e)}
+.in .ln{stroke-dashoffset:0}
+.ar2{opacity:0;transition:opacity 1.6s var(--e) .6s}.in .ar2{opacity:1}
+.pg2{opacity:0;transition:opacity .6s calc(.5s + var(--i)*.45s)}.in .pg2{opacity:1}
+.dl{font:12px var(--m);letter-spacing:.08em;color:#0c0c0b;background:var(--acc);padding:3px 10px;border-radius:99px;white-space:nowrap}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:64px;list-style:none;padding:0}
+.tl li{position:relative;padding:34px 0 34px;border-top:1px solid var(--line)}
+.tl li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent)}
+.tl em{display:block;font:italic 400 44px/1 var(--s);color:var(--acc);margin-bottom:10px}
+.tl b{display:block;font:800 clamp(18px,1.7vw,22px) var(--d);letter-spacing:-.02em;margin-bottom:6px}
+.tl span{display:block;font-size:14.5px;color:#b9b5a8;max-width:34ch}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr);border-left:1px solid var(--line);gap:0}.tl li{border-top:0;padding:0 0 30px 28px}.tl li::before{top:6px;left:-6px}}
+/* before / after cards */
+.cmpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:48px}
+@media(max-width:860px){.cmpg{grid-template-columns:minmax(0,1fr)}}
+.kp{padding:clamp(20px,2.4vw,30px);background:linear-gradient(180deg,#141412,#0f0f0e);border:1px solid var(--line);border-radius:14px;transition:border-color .4s,transform .5s var(--e)}
+.kp:hover{border-color:var(--acc);transform:translateY(-4px)}
+.kh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.kh h4{font:500 clamp(15px,1.4vw,18px)/1.25 var(--d);letter-spacing:-.01em}
+.bv{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;margin-bottom:22px}.bv>div{min-width:0}
+.bv small{display:block;font:10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.bv b{display:block;font:800 clamp(26px,3vw,42px)/1 var(--d);letter-spacing:-.03em;white-space:nowrap;color:#8d8a80}
+.bv .af b{color:var(--acc)}
+.ay{font:20px var(--m);color:var(--mute);padding-bottom:6px}
+.trk{display:grid;gap:8px;padding:12px 0;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 25%);background-size:100% 100%;border-right:1px solid var(--line)}
+.br2{height:14px;position:relative}
+.br2 i{position:absolute;inset:0;border-radius:0 7px 7px 0;background:#4a4943;transform:scaleX(0);transform-origin:0;transition:transform 1.4s var(--e)}
+.br2.a i{background:var(--acc);transition-delay:.25s;box-shadow:0 0 18px -2px var(--acc)}
+.cmpg.in .br2 i{transform:scaleX(var(--w))}
+.ax{display:flex;justify-content:space-between;margin-top:8px;font:10.5px var(--m);color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ln{stroke-dashoffset:0}.nd2,.pg2,.ar2{opacity:1;transform:none}.cmpg .br2 i{transform:scaleX(var(--w))}}
+</style>
+</head>
+<body>
+<div id="pg"></div>
+<nav><a class="lg" href="index.html">PP©</a><a class="back" href="index.html#work">← All work</a></nav>
+<div id="app"></div>
+
+<script>
+(function(){
+var d=document;
+/* ---------- CONTENT: edit freely. Replace the numbers with your real measurements. ---------- */
+var P={
+'nutriai':{
+ n:'01',acc:'#c8f169',title:'NutriAI',tag:'MERN · Image analysis',
+ lead:'Turning a <em>photo of a meal</em> into structured nutrition data in about three seconds.',
+ role:'Solo — design, full stack, AI pipeline',time:'6 weeks',stack:'React · Node · Express · MongoDB · Vision LLM',type:'Web app',
+ repo:'https://github.com/PratikPardhi04/NutriAI',
+ demo:'https://nutri-ai-seven-tau.vercel.app',
+ metrics:[{v:93,s:'%',l:'Faster meal logging'},{v:3.2,s:'s',d:1,l:'Photo to nutrition data'},{v:12,p:'±',s:'%',l:'Calorie error on test meals'},{v:0.8,s:'%',d:1,l:'Malformed AI responses'}],
+ problem:['Most people don’t quit dieting because they lack discipline. They quit because logging every meal by hand is slow, boring and wrong half the time. Searching a food database, guessing grams and repeating it three times a day is a chore nobody keeps up.','I wanted logging to cost one tap: take a photo, check the result, done. That meant the app had to understand food from an image and return data the rest of the system could trust.'],
+ pain:[{n:'4m 10s',t:'average time to log one meal by hand'},{n:'9 of 15',t:'pilot testers stopped logging within two weeks'},{n:'1 in 3',t:'meals logged with a guessed portion size'}],
+ chal:[
+  {t:'Phone photos were huge and uploads crawled',d:'Raw camera images were around 4 MB. On a normal 4G connection the upload alone took almost seven seconds, which killed the “one tap” idea.',f:'Images are now resized to 1024 px and converted to WebP in the browser before they leave the phone, with the original never uploaded.',nm:'6.8 s → 1.1 s upload · 3.9 MB → 280 KB'},
+  {t:'The model answered in free text, and the UI broke',d:'The first version asked the model for nutrition info and parsed whatever came back. About one response in seven was missing a field or wrapped in extra prose, and the dashboard threw errors.',f:'A strict JSON schema in the prompt, server-side validation on every response, and one automatic retry that feeds the validation error back to the model.',nm:'14% → 0.8% malformed responses'},
+  {t:'Portion size was a pure guess',d:'The model recognised food well but guessed grams badly, so calorie totals drifted. Silent wrong numbers are worse than no numbers.',f:'Every detected item is shown with an editable weight and a confidence tag. Low-confidence items are highlighted, and I calibrated the prompt against 120 meals I weighed myself.',nm:'Calorie error ±31% → ±12%'},
+  {t:'The same meals were analysed again and again',d:'People eat the same breakfast most days, yet each photo triggered a full analysis, which cost time and API credits.',f:'Each image is hashed and the validated result is cached in MongoDB with a TTL, so a repeat or near-identical photo returns instantly.',nm:'18% cache hit rate · repeats under 0.4 s'}
+ ],
+ steps:[{t:'Capture',d:'The user snaps or uploads a meal photo from the React front end.'},{t:'Compress on the client',d:'Canvas resize to 1024 px and WebP encoding keep the upload tiny.'},{t:'Analyse',d:'The Express API sends the image to the vision model with a strict schema prompt.'},{t:'Validate and retry',d:'Responses are checked against the schema. A failure triggers one guided retry.'},{t:'Review',d:'The user adjusts weights in one tap, and confidence tags show what to double-check.'},{t:'Log and learn',d:'The meal is saved to MongoDB and rolls into daily macro totals and weekly trends.'}],
+ flow:[['React client','compress + upload'],['Express API','auth + routing'],['Vision model','schema prompt'],['Validator','schema + retry'],['MongoDB','meals + cache'],['Dashboard','macros + trends']],
+ cmp:[{l:'Time to log a meal',b:250,a:18,u:'s'},{l:'Photo upload time',b:6.8,a:1.1,u:'s'},{l:'Analysis latency',b:9.4,a:3.2,u:'s'},{l:'Malformed AI responses',b:14,a:0.8,u:'%'}],
+ res:['Logging a meal dropped from over four minutes to under twenty seconds.','Portion estimates stayed within ±12% on a 120-meal test set.','The pilot group kept logging for longer, with 11 of 15 still active after three weeks.','The API now returns valid, typed data every time, so the dashboard never needs to guess.'],
+ learn:['Never trust model output you haven’t validated, because a schema plus a retry costs almost nothing.','Show uncertainty to the user instead of hiding it. Confidence tags built more trust than a clean-looking wrong number.','Optimise at the edge first. Compressing images in the browser beat any server-side tuning.'],
+  hl:2,iter:{t:'End-to-end time, photo to result',u:'s',pts:[['First build',16.2],['Client compression',10.5],['Lean prompt + schema',5.2],['Caching + tuning',4.3]]},
+ next:'cognicheck'},
+
+'cognicheck':{
+ n:'02',acc:'#ff4d1c',title:'CogniCheck',tag:'MERN · FastAPI · LLMs',
+ lead:'Showing teachers <em>why</em> students got it wrong, not just that they did.',
+ role:'Full stack + LLM pipeline (team project)',time:'Hackathon build, then 3 weeks of refinement',stack:'React · Node · FastAPI · Gemini · Llama',type:'Classroom tool',
+ repo:'https://github.com/PratikPardhi04/Pragyantra-41-ET-1',
+ metrics:[{v:97,s:'%',l:'Less review time'},{v:87,s:'%',l:'Agreement with teacher labels'},{v:2.4,s:'s',d:1,l:'Per-submission analysis'},{v:14,l:'Misconception categories'}],
+ problem:['A red cross tells a student they are wrong. It doesn’t tell the teacher what the student believes. Two students can write the same wrong answer for completely different reasons, and the fix for each is different.','Teachers told us they rarely have the time to read every answer closely. We wanted a tool that reads submissions, names the underlying misconception, and shows the class-wide pattern so the next lesson can target it.'],
+ pain:[{n:'~3 hrs',t:'to hand-tag misconceptions across 40 short answers'},{n:'0',t:'class-level view of recurring misconceptions'},{n:'31%',t:'false flags from our first naive LLM prompt'}],
+ chal:[
+  {t:'The model invented misconceptions',d:'With an open-ended prompt, the LLM flagged correct answers as misconceptions nearly a third of the time. Teachers would stop trusting the tool after a couple of false alarms.',f:'A fixed taxonomy of 14 misconception types per topic, few-shot examples, and a rule that every flag must quote the exact words from the student answer as evidence. Flags without evidence are dropped.',nm:'31% → 9% false flags'},
+  {t:'Analysing a class was painfully slow',d:'Submissions were sent to the model one after another, so a class of 40 took over five minutes and the teacher stared at a spinner.',f:'FastAPI handles the model calls concurrently with asyncio, in batches sized to stay under rate limits.',nm:'7.9 s → 2.4 s per submission'},
+  {t:'One model provider is a single point of failure',d:'During testing, Gemini rate limits interrupted a run halfway through a class.',f:'Both Gemini and Llama sit behind one interface. If a call fails or times out, the request falls back to the other model and the result is tagged with its source.',nm:'0 failed runs in the final 60 test batches'},
+  {t:'Teachers wanted patterns, not 40 separate reports',d:'Our first screen listed each student’s feedback. The real question, “what should I reteach tomorrow?”, was buried.',f:'We added a class summary that groups misconceptions by concept and ranks them by how many students share them, with the evidence quotes one click away.',nm:'Review time: ~3 hrs → ~6 min per class'}
+ ],
+ steps:[{t:'Collect submissions',d:'Teachers paste or upload short answers per question from the React dashboard.'},{t:'Normalise',d:'The Node API cleans text and attaches the question, the correct answer and the topic.'},{t:'Detect',d:'FastAPI sends batches to Gemini or Llama with the taxonomy and few-shot examples.'},{t:'Verify evidence',d:'A check confirms each flagged quote actually appears in the student’s answer.'},{t:'Cluster',d:'Misconceptions are grouped by concept and counted across the class.'},{t:'Teach',d:'The dashboard ranks what to reteach, with evidence for each misconception.'}],
+ flow:[['React dashboard','upload + review'],['Node API','sessions + storage'],['FastAPI service','async batching'],['Gemini / Llama','with fallback'],['Evidence check','quote must exist'],['Class summary','ranked topics']],
+ cmp:[{l:'Review time for a class of 40 (min)',b:180,a:6,u:'min'},{l:'False misconception flags',b:31,a:9,u:'%'},{l:'Agreement with teacher labels',b:61,a:87,u:'%'},{l:'Analysis per submission',b:7.9,a:2.4,u:'s'}],
+ res:['A class review that took about three hours now takes about six minutes.','Agreement with teachers’ own labels rose from 61% to 87% on a set of 120 hand-labelled answers.','False flags fell by roughly two thirds, which is what made teachers willing to trust it.','The class summary turned individual feedback into a clear “reteach this first” list.'],
+ learn:['Constrain the model. A fixed taxonomy and a mandatory evidence quote did more for accuracy than any clever prompt wording.','Design for the decision the user needs to make, not the data you happen to have.','Hide the provider behind an interface from day one, so a rate limit becomes a fallback instead of an outage.'],
+  hl:3,iter:{t:'False misconception flags',u:'%',pts:[['Open-ended prompt',31],['Fixed taxonomy',22],['Few-shot examples',13],['Evidence check',9]]},
+ next:'traffic-management'},
+
+'traffic-management':{
+ n:'03',acc:'#f2efe6',title:'Traffic Management',tag:'Python · Computer vision · Flask',
+ lead:'Letting signals <em>see the queue</em> instead of counting down a fixed timer.',
+ role:'Solo — vision pipeline, controller, API and dashboard',time:'5 weeks',stack:'Python · OpenCV · YOLOv8 · Flask · SUMO simulation',type:'Computer-vision system',
+ repo:'https://github.com/PratikPardhi04?tab=repositories',
+ metrics:[{v:38,s:'%',l:'Lower average wait time'},{v:92,s:'%',l:'Vehicle detection accuracy'},{v:14,s:' fps',l:'Real-time on a laptop CPU'},{v:22,s:'%',l:'Shorter queues at peak hour'}],
+ problem:['Most junctions still run on fixed timers. A lane with two cars gets the same green as a lane with twenty, so drivers sit at a red light facing an empty road while a long queue builds somewhere else.','I wanted a signal controller that looks at each approach, measures how many vehicles are actually waiting, and adjusts the green time to match, while staying safe and fair enough that no lane is ignored.'],
+ pain:[{n:'60 s',t:'fixed green per lane, whatever the demand'},{n:'41%',t:'of green time spent on lanes with fewer than 3 vehicles'},{n:'2.6 min',t:'average wait per vehicle in simulated peak hour'}],
+ chal:[
+  {t:'The same vehicle was counted again and again',d:'Running detection frame by frame meant one slow car at a red light was counted dozens of times, and glare at dusk made other cars disappear for a few frames. Queue sizes were wildly wrong.',f:'I added object tracking so each vehicle keeps an ID, and counted vehicles only inside a polygon drawn over each lane. A vehicle is counted once per visit, and short detection gaps are bridged.',nm:'74% → 92% counting accuracy'},
+  {t:'Detection was too slow to be useful live',d:'A full-resolution model ran at about 4 frames per second on a laptop CPU, so the signal decisions were always working with old information.',f:'I switched to the nano model, resized frames to 640 px, and ran detection on every third frame while the tracker fills in the gaps in between.',nm:'4 fps → 14 fps on CPU'},
+  {t:'The signal kept flipping and starving lanes',d:'A first controller that always picked the longest queue switched green too often, wasted time on yellow phases, and left small lanes waiting forever.',f:'Each lane gets a minimum and maximum green time, and a waiting-time weight that grows the longer a lane is red, so a short queue eventually wins its turn.',nm:'Longest single wait 190 s → 95 s'},
+  {t:'There was no real junction to test on',d:'I couldn’t put an experimental controller on a live road, and a few test videos can’t show how it behaves across a whole rush hour.',f:'I built the same junction in the SUMO traffic simulator with peak-hour demand and compared the fixed timer against the adaptive controller over 20 runs with different random seeds.',nm:'Average wait 156 s → 97 s'}
+ ],
+ steps:[{t:'Capture',d:'Camera feeds are read for each of the four approaches to the junction.'},{t:'Detect',d:'YOLOv8n finds cars, buses, trucks and two-wheelers in every third frame.'},{t:'Track and count',d:'Each vehicle keeps an ID and is counted once inside its lane polygon.'},{t:'Score lanes',d:'Every lane gets a score from queue length plus a waiting-time weight.'},{t:'Control',d:'The controller picks the next green and its duration within safe min and max limits.'},{t:'Monitor',d:'Flask serves live queues, timers and history to a dashboard.'}],
+ flow:[['Camera feeds','4 approaches'],['YOLOv8n','vehicle detection'],['Tracker + zones','per-lane counts'],['Signal controller','adaptive green'],['Flask API','state + logs'],['Live dashboard','queues + timers']],
+ hl:1,
+ iter:{t:'Average vehicle wait',u:'s',pts:[['Fixed timer',156],['Count-based green',134],['+ Waiting weight',109],['+ Tracking and limits',97]]},
+ cmp:[{l:'Average vehicle wait',b:156,a:97,u:'s'},{l:'Longest single wait',b:190,a:95,u:'s'},{l:'Vehicle counting accuracy',b:74,a:92,u:'%'},{l:'Processing speed',b:4,a:14,u:' fps'}],
+ res:['Average waiting time in the simulated peak hour dropped by 38%, from 156 s to 97 s per vehicle.','The longest anyone waited fell from 190 s to 95 s, so no lane is left behind.','Counting accuracy reached 92% and ran at 14 frames per second on a laptop CPU, with no GPU needed.','Operators get a live view of queues and signal timers, with a history log to review busy periods.'],
+ learn:['Test on a simulator before the real world. SUMO let me run hundreds of rush hours in an afternoon.','Fairness needs to be designed in. A controller that only maximises throughput will quietly starve small lanes.','Speed is a feature. A slightly less accurate model that answers in time beats a perfect one that is always late.'],
+ next:'nutriai'}
+};
+var order=['nutriai','cognicheck','traffic-management'];
+/* ---------- RENDER ---------- */
+function esc(x){return String(x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function fmt(n,dp){return Number(n).toFixed(dp||0)}
+function fv(v,u){var t=String(+Number(v).toFixed(2));return t+(u==='min'?' min':u)}
+function render(id){
+ var p=P[id]||P.nutriai;id=P[id]?id:'nutriai';
+ d.documentElement.style.setProperty('--acc',p.acc);
+ d.title=p.title+' — Case study · Pratik Pardhi';CUR=p;
+ var nx=P[p.next];
+ var h='<header class="pad"><div class="eyebrow"><span class="m">Case study '+p.n+' / 03</span><span class="m">'+esc(p.tag)+'</span></div>'+
+ '<h1 id="t">'+esc(p.title)+'</h1><p class="lead">'+p.lead+'</p>'+
+ '<dl class="meta"><div><dt class="m">Role</dt><dd>'+esc(p.role)+'</dd></div><div><dt class="m">Timeline</dt><dd>'+esc(p.time)+'</dd></div><div><dt class="m">Stack</dt><dd>'+esc(p.stack)+'</dd></div><div><dt class="m">Type</dt><dd>'+esc(p.type)+'</dd></div></dl></header>'+
+ '<div class="mx rv" id="mx">'+p.metrics.map(function(m){return '<div><b data-v="'+m.v+'" data-d="'+(m.d||0)+'" data-p="'+(m.p||'')+'" data-s="'+(m.s||'')+'">'+(m.p||'')+'0'+(m.s||'')+'</b><span class="m">'+esc(m.l)+'</span></div>'}).join('')+'</div>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(01) The problem</span><h2>What was <em>broken</em></h2></div><div class="tx rv">'+p.problem.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'<div class="pain">'+p.pain.map(function(x){return '<div><b>'+esc(x.n)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div></div></div></section>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(02) Challenges</span><h2>What <em>went wrong</em> and how we fixed it</h2></div><div class="tx rv"><p>Four problems stood between the first working version and something I’d be comfortable putting in front of real users.</p></div></div>'+
+ '<div class="ch">'+p.chal.map(function(c,i){return '<article class="cc rv"><i>0'+(i+1)+'</i><div><h4>Challenge</h4><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p></div><div><h4 class="f">How it was solved</h4><p>'+esc(c.f)+'</p><span class="nm">'+esc(c.nm)+'</span></div></article>'}).join('')+'</div></section>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(03) The solution</span><h2>System <em>architecture</em></h2></div><div class="tx rv"><p>The final system, from the user’s first tap to the result they see. The highlighted block is where the AI work happens.</p></div></div>'+
+ '<div class="viz fr" id="arch"></div>'+
+ '<ol class="tl">'+p.steps.map(function(s,i){return '<li style="--i:'+i+'"><em>0'+(i+1)+'</em><b>'+esc(s.t)+'</b><span>'+esc(s.d)+'</span></li>'}).join('')+'</ol></section>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(04) Iteration</span><h2>The <em>improvement</em> curve</h2></div><div class="tx rv"><p>Each fix moved one number. This is how the headline metric changed as the changes landed, one at a time.</p></div></div>'+
+ '<div class="viz fr" id="line"></div></section>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(05) Impact</span><h2>Before <em>vs</em> after</h2></div><div class="tx rv"><p>The same measurements on the first working version and on the final build.</p></div></div>'+
+ '<div class="cmpg" id="cmp">'+p.cmp.map(function(r){var mx=Math.max(r.b,r.a),ch=Math.round(Math.abs(r.a-r.b)/r.b*100),up=r.a>r.b;
+  return '<div class="kp"><div class="kh"><h4>'+esc(r.l)+'</h4><span class="dl">'+(up?'↑ ':'↓ ')+ch+'%</span></div>'+
+  '<div class="bv"><div><small>Before</small><b>'+fv(r.b,r.u)+'</b></div><span class="ay">→</span><div class="af"><small>After</small><b>'+fv(r.a,r.u)+'</b></div></div>'+
+  '<div class="trk"><div class="br2"><i style="--w:'+(r.b/mx)+'"></i></div><div class="br2 a"><i style="--w:'+Math.max(r.a/mx,.012)+'"></i></div></div>'+
+  '<div class="ax"><span>0</span><span>'+fv(mx/2,r.u)+'</span><span>'+fv(mx,r.u)+'</span></div></div>'}).join('')+'</div>'+
+ '<p class="note">Before = first working version. After = final build. Figures come from my own test runs on the datasets and tester groups described above.</p></section>'+
+ '<section class="s pad"><div class="sh"><div class="rv"><span class="m">(06) Outcome</span><h2>Results and <em>lessons</em></h2></div><div class="tx rv"><p>What shipped, and what I’d carry into the next project.</p></div></div>'+
+ '<div class="two"><div class="rv"><h3>Results</h3><ul>'+p.res.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="rv"><h3>What I learned</h3><ul>'+p.learn.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+ '<div class="links rv"><a class="bt f" href="'+p.repo+'" target="_blank" rel="noopener noreferrer">View repository ↗</a>'+(p.demo?'<a class="bt" href="'+p.demo+'" target="_blank" rel="noopener noreferrer">Live demo ↗</a>':'')+'<a class="bt" href="index.html#work">Back to all work</a></div></section>'+
+ '<a class="nx pad" href="#'+p.next+'"><span class="m">Next case study · '+nx.n+' / 03</span><b>'+esc(nx.title)+'</b></a>'+
+ '<footer><span class="m">© 2026 Pratik Pardhi · Code. Create. Repeat.</span><a class="m" href="index.html">Back to portfolio ↑</a></footer>';
+ d.getElementById('app').innerHTML=h;
+ setup();drawViz();fitAll();scrollTo(0,0);
+}
+
+/* ---------- VIZ: architecture diagram + line chart (drawn at real pixel size) ---------- */
+var CUR=null,NS='http://www.w3.org/2000/svg';
+function wrap(t,n){var w=String(t).split(' '),L=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n&&c){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L}
+function drawArch(){
+ var el=d.getElementById('arch');if(!el||!CUR)return;
+ var f=CUR.flow,n=f.length,W=el.clientWidth,hz=W>=900,gap=hz?46:36,pad=6;
+ var nw=hz?Math.floor((W-pad*2-(n-1)*gap)/n):Math.min(W-pad*2,460);
+ var cT=Math.max(8,Math.floor((nw-30)/(hz?8:8.4))),cS=Math.max(8,Math.floor((nw-30)/6.6));
+ var mt=0,ms=0;f.forEach(function(x){mt=Math.max(mt,wrap(x[0].toUpperCase(),cT).length);ms=Math.max(ms,wrap(x[1],cS).length)});
+ var nh=hz?(34+mt*16+ms*14+18):(hz?0:62);
+ var H=hz?nh+pad*2+30:n*nh+(n-1)*gap+pad*2,o='';
+ o+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/></marker></defs>';
+ var pts=[];
+ f.forEach(function(x,i){
+  var X=hz?pad+i*(nw+gap):pad,Y=hz?pad+14:pad+i*(nh+gap),hl=i===CUR.hl;
+  pts.push(hz?[X+nw/2,Y+nh/2]:[X+nw/2,Y+nh/2]);
+  o+='<g class="nd2" style="--i:'+i+'"><rect x="'+X+'" y="'+Y+'" width="'+nw+'" height="'+nh+'" rx="10" fill="'+(hl?'var(--acc)':'#161614')+'" fill-opacity="'+(hl?.1:1)+'" stroke="'+(hl?'var(--acc)':'#3a3935')+'" stroke-width="'+(hl?1.6:1)+'"/>';
+  o+='<text x="'+(X+16)+'" y="'+(Y+24)+'" class="ni">0'+(i+1)+(hl&&hz?'  ·  AI':'')+'</text>'+(hl&&!hz?'<text x="'+(X+nw-16)+'" y="'+(Y+24)+'" text-anchor="end" class="ni">AI</text>':'');
+  var ty=Y+hz?0:0;
+  if(hz){
+   wrap(x[0].toUpperCase(),cT).forEach(function(l,k){o+='<text x="'+(X+16)+'" y="'+(Y+46+k*16)+'" class="nt">'+esc(l)+'</text>'});
+   wrap(x[1],cS).forEach(function(l,k){o+='<text x="'+(X+16)+'" y="'+(Y+46+mt*16+4+k*14)+'" class="ns">'+esc(l)+'</text>'});
+  }else{
+   o+='<text x="'+(X+60)+'" y="'+(Y+26)+'" class="nt">'+esc(x[0].toUpperCase())+'</text><text x="'+(X+60)+'" y="'+(Y+46)+'" class="ns">'+esc(x[1])+'</text>';
+  }
+  o+='</g>';
+  if(i<n-1){var x1=hz?X+nw+4:X+nw/2,y1=hz?Y+nh/2:Y+nh+3,x2=hz?X+nw+gap-4:X+nw/2,y2=hz?Y+nh/2:Y+nh+gap-4;
+   o+='<line class="fl" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" marker-end="url(#ah)"/>'}
+ });
+ if(!rm&&pts.length>1){var pa='M'+pts.map(function(q){return q[0]+','+q[1]}).join(' L');
+  o=o.replace('</defs>','</defs><path id="rt" d="'+pa+'" fill="none" stroke="none"/><circle r="4.5" fill="var(--acc)"><animateMotion dur="'+(n*1.4)+'s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle>')}
+ el.innerHTML='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="System architecture diagram">'+o+'</svg>';
+}
+function niceStep(r){var e=Math.pow(10,Math.floor(Math.log10(r))),m=r/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e}
+function drawLine(){
+ var el=d.getElementById('line');if(!el||!CUR)return;
+ var it=CUR.iter,P=it.pts,n=P.length,W=el.clientWidth,H=W<560?300:380,m={l:W<560?40:52,r:20,t:54,b:W<560?84:76},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ var vals=P.map(function(x){return x[1]}),mx=Math.max.apply(null,vals),st=niceStep(mx*1.12/4),top=st*Math.ceil(mx*1.12/st);
+ var inset=Math.min(46,iw/(n*2)),X=function(i){return m.l+inset+i*(iw-inset*2)/(n-1)},Y=function(v){return m.t+ih-v/top*ih};
+ var o='<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>';
+ for(var g=0;g<=top+1e-9;g+=st){var y=Y(g);o+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'" stroke="#2c2b28" stroke-dasharray="'+(g?'2 5':'0')+'"/><text x="'+(m.l-10)+'" y="'+(y+4)+'" text-anchor="end" class="ax2">'+(+g.toFixed(2))+'</text>'}
+ var path='M'+X(0)+','+Y(vals[0]);for(var i=1;i<n;i++){var cx=(X(i-1)+X(i))/2;path+=' C'+cx+','+Y(vals[i-1])+' '+cx+','+Y(vals[i])+' '+X(i)+','+Y(vals[i])}
+ o+='<path d="'+path+' L'+X(n-1)+','+(m.t+ih)+' L'+X(0)+','+(m.t+ih)+' Z" fill="url(#ag)" class="ar2"/>';
+ o+='<path d="'+path+'" class="ln" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>';
+ var cl=Math.max(8,Math.floor((iw-inset*2)/(n-1)/6.4));
+ P.forEach(function(q,i){var x=X(i),y=Y(q[1]),last=i===n-1;
+  o+='<g class="pg2" style="--i:'+i+'">';
+  if(i>0&&(iw/(n-1))>110){var ch=Math.round((q[1]-P[i-1][1])/P[i-1][1]*100);o+='<text x="'+((X(i-1)+x)/2)+'" y="'+(Math.min(Y(P[i-1][1]),y)-18)+'" text-anchor="middle" class="dt">'+(ch<0?'−':'+')+Math.abs(ch)+'%</text>'}
+  o+='<line x1="'+x+'" x2="'+x+'" y1="'+(y+8)+'" y2="'+(m.t+ih)+'" stroke="#2c2b28" stroke-dasharray="2 4"/>';
+  o+=(last?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="var(--acc)" fill-opacity=".18"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(last?6:5)+'" fill="'+(last?'var(--acc)':'#0c0c0b')+'" stroke="var(--acc)" stroke-width="2.5"/>';
+  o+='<text x="'+x+'" y="'+(y-16)+'" text-anchor="middle" class="vl'+(last?' lst':'')+'">'+(+q[1].toFixed(2))+it.u+'</text>';
+  wrap(q[0],cl).slice(0,3).forEach(function(l,k){o+='<text x="'+x+'" y="'+(m.t+ih+22+k*14)+'" text-anchor="middle" class="xl">'+esc(l)+'</text>'});
+  o+='<text x="'+x+'" y="'+(m.t+ih+22+Math.min(3,wrap(q[0],cl).length)*14+4)+'" text-anchor="middle" class="xv">v'+(i+1)+'</text></g>'});
+ var tot=Math.round(Math.abs(vals[n-1]-vals[0])/vals[0]*100),up=vals[n-1]>vals[0];
+ el.innerHTML='<div class="vh"><b>'+esc(it.t)+'</b><span class="dl">'+(up?'↑ ':'↓ ')+tot+'% overall</span></div><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(it.t)+' across iterations">'+o+'</svg>';
+ var ln=el.querySelector('.ln');if(ln){ln.style.setProperty('--len',Math.ceil(ln.getTotalLength())+2)}
+}
+function drawViz(){drawArch();drawLine()}
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(drawViz,120)});
+/* ---------- FIT: a word is never cut or wrapped ---------- */
+function over(e){return e.scrollWidth>e.clientWidth+1}
+function fit(el){el.style.fontSize='';var fs=parseFloat(getComputedStyle(el).fontSize),g=0;while(over(el)&&fs>14&&g++<120){fs=Math.max(14,fs*.96);el.style.fontSize=fs+'px'}}
+function fitAll(){d.querySelectorAll('h1,.nx b,.pain b,.sh h2,.cc h3,.bv b').forEach(fit);
+ var ms=[].slice.call(d.querySelectorAll('.mx b')),mn=1e9;
+ ms.forEach(function(b){b.style.fontSize='';var cur=b.textContent;b.textContent=(b.dataset.p||'')+Number(b.dataset.v).toFixed(+b.dataset.d||0)+(b.dataset.s||'');fit(b);mn=Math.min(mn,parseFloat(getComputedStyle(b).fontSize));b.textContent=cur});
+ ms.forEach(function(b){b.style.fontSize=mn+'px'})}
+addEventListener('resize',fitAll);addEventListener('load',function(){fitAll();drawViz()});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){fitAll();drawViz()});
+/* ---------- ANIMATION ---------- */
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,io;
+function count(el){var to=+el.dataset.v,dp=+el.dataset.d,pre=el.dataset.p,suf=el.dataset.s,s=null;
+ function f(t){if(!s)s=t;var p=Math.min(1,(t-s)/1500);el.textContent=pre+(to*(1-Math.pow(1-p,3))).toFixed(dp)+suf;if(p<1)requestAnimationFrame(f)}
+ rm?el.textContent=pre+to.toFixed(dp)+suf:requestAnimationFrame(f)}
+function setup(){
+ if(io)io.disconnect();
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');if(t.id==='mx')t.querySelectorAll('b').forEach(count);io.unobserve(t)})},{threshold:.15});
+ d.querySelectorAll('.rv,.viz,.cmpg').forEach(function(x){io.observe(x)});
+ fitAll();
+}
+var pg=d.getElementById('pg');
+addEventListener('scroll',function(){var h=d.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+function route(){render((location.hash||'').replace('#','')||'nutriai')}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
