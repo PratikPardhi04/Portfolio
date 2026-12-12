@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const chatHandler = require('./api/chat');
 
 // Load .env locally if present (zero external dependencies)
 const envPath = path.join(__dirname, '.env');
@@ -29,8 +30,22 @@ const MIME = {
   '.pdf': 'application/pdf'
 };
 
+function readBody(req) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', () => resolve(''));
+  });
+}
+
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
+
+  if (urlPath === '/api/chat') {
+    req.body = await readBody(req);
+    return chatHandler(req, res);
+  }
 
   let filePath = urlPath === '/' ? '/index.html' : urlPath;
   if (!path.extname(filePath)) filePath += '.html';
