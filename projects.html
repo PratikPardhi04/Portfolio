@@ -125,6 +125,7 @@ nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;d
 .msg{max-width:88%;padding:11px 14px;font-size:14px;line-height:1.55;border-radius:3px}
 .msg.bot{align-self:flex-start;background:#1a1a17;border:1px solid var(--line);color:var(--fg)}
 .msg.user{align-self:flex-end;background:var(--fg);color:#0c0c0b;font-weight:500}
+.msg.sys{align-self:center;max-width:92%;text-align:center;background:transparent;border:1px dashed var(--line);color:var(--mute);font:10.5px/1.5 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:6px 12px}
 .msg p+p,.msg ul+p,.msg p+ul{margin-top:8px}.msg ul{padding-left:18px;margin-top:6px;display:grid;gap:5px}
 .msg strong{color:var(--lime);font-weight:600}.msg.user strong{color:#0c0c0b}
 .msg code{font:12px var(--m);background:rgba(255,255,255,.08);padding:1px 5px;border-radius:2px}
@@ -373,6 +374,7 @@ nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;d
     <button class="ch-chip" type="button">What technologies do you use?</button>
     <button class="ch-chip" type="button">Tell me about your latest projects.</button>
     <button class="ch-chip" type="button">How can I contact you?</button>
+    <button class="ch-chip" type="button">Forget everything you remember.</button>
   </div>
   <form class="ch-form" id="chat-form">
     <input class="ch-input" id="chat-input" type="text" placeholder="Ask Byte about Pratik or his projects..." maxlength="500" autocomplete="off" aria-label="Message Byte">
@@ -411,6 +413,59 @@ if(fine&&!rm){
  var ava=$('#chat-ava'),dot=$('#chat-dot'),modeEl=$('#chat-mode'),sugBox=$('#chat-sug');
  if(!petBtn||!drawer)return;
  var chatOpen=false,greeted=false,busy=false,history=[],bubbleTimer=null;
+
+ // --- Byte memory -------------------------------------------------------
+ // Short-term: last 12 turns in sessionStorage (survives reloads in this tab).
+ // Long-term: durable facts in localStorage (survives visits).
+ var SHORT_KEY='byte.session.v1',LONG_KEY='byte.memory.v1',SID_KEY='byte.sid.v1';
+ var facts=[],sessionId='';
+ function lsGet(store,key){try{return store.getItem(key)}catch(e){return null}}
+ function lsSet(store,key,val){try{store.setItem(key,val)}catch(e){}}
+ function lsDel(store,key){try{store.removeItem(key)}catch(e){}}
+ function newSid(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
+ function loadFacts(){try{var f=JSON.parse(lsGet(localStorage,LONG_KEY));return Array.isArray(f)?f:[]}catch(e){return[]}}
+ function saveFacts(){lsSet(localStorage,LONG_KEY,JSON.stringify(facts.slice(0,20)))}
+ function loadSession(){try{var h=JSON.parse(lsGet(sessionStorage,SHORT_KEY));return Array.isArray(h)?h:[]}catch(e){return[]}}
+ function saveSession(){lsSet(sessionStorage,SHORT_KEY,JSON.stringify(history.slice(-12)))}
+ function rememberFacts(list){
+  var added=[];
+  (Array.isArray(list)?list:[]).forEach(function(t){
+   var text=String(t||'').replace(/\s+/g,' ').trim();
+   if(text.length<3)return;
+   var key=text.toLowerCase();
+   if(facts.some(function(f){return String(f&&f.text).toLowerCase()===key}))return;
+   facts.push({text:text,at:Date.now()});
+   added.push(text);
+  });
+  if(facts.length>20)facts=facts.slice(-20);
+  if(added.length)saveFacts();
+  return added;
+ }
+ function addSysNote(text){
+  var el=d.createElement('div');
+  el.className='msg sys';
+  el.textContent=text;
+  log.appendChild(el);
+  log.scrollTop=log.scrollHeight;
+ }
+ function isForgetCmd(q){
+  return /\b(forget|clear|wipe|reset)\b[\s\S]*\b(memory|memories|everything|what you know about me)\b/i.test(String(q||''));
+ }
+ function forgetAll(){
+  facts=[];history=[];
+  lsDel(localStorage,LONG_KEY);
+  lsDel(sessionStorage,SHORT_KEY);
+  sessionId=newSid();
+  lsSet(sessionStorage,SID_KEY,sessionId);
+  greeted=true;
+  log.innerHTML='';
+  addSysNote('Memories cleared · short-term session + long-term facts');
+  addMessage('bot','All forgotten! I wiped my short-term session notes **and** everything I had saved about you. Ask me anything about Pratik to start fresh.');
+ }
+ sessionId=lsGet(sessionStorage,SID_KEY)||'';
+ if(!sessionId){sessionId=newSid();lsSet(sessionStorage,SID_KEY,sessionId)}
+ facts=loadFacts();
+ history=loadSession();
  function showBubble(txt,ms){if(chatOpen)return;bubble.textContent=txt;bubble.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(function(){bubble.classList.remove('show')},ms||3000)}
  var x=0,dir=1,pausedUntil=0,lastTs=0,nextIdleAt=4200;
  function maxTravel(){return Math.max(40,(stage.clientWidth||180)-62)}
@@ -460,7 +515,19 @@ if(fine&&!rm){
  function addTyping(){var el=d.createElement('div');el.className='msg bot';el.innerHTML='<span class="ch-typing"><i></i><i></i><i></i></span>';log.appendChild(el);log.scrollTop=log.scrollHeight;return el}
  function openChat(){
   if(chatOpen)return;chatOpen=true;bubble.classList.remove('show');stage.classList.add('chat-open');drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false');
-  if(!greeted){greeted=true;addMessage('bot','Meow! I’m **Byte**, Pratik’s 2AM coding companion.\n\nAsk me about any of the 10 projects on this page, Pratik’s tech stack, or [download his resume](/Pratik_Pardhi_Resume.pdf)!')}
+  if(!greeted){
+   greeted=true;
+   if(history.length){
+    history.forEach(function(m){addMessage(m.role,m.content)});
+    addSysNote('Session restored · '+history.length+' messages of short-term memory');
+   }else{
+    var greeting='Meow! I’m **Byte**, Pratik’s 2AM coding companion.\n\nAsk me about any of the 10 projects on this page, Pratik’s tech stack, or [download his resume](/Pratik_Pardhi_Resume.pdf)!';
+    if(facts.length){
+     greeting+='\n\nI still have **'+facts.length+' thing'+(facts.length===1?'':'s')+' saved** about you'+(facts[0]?' (e.g. '+facts[0].text+')':'')+' from earlier chats. Say “forget everything” to clear it.';
+    }
+    addMessage('bot',greeting);
+   }
+  }
   setTimeout(function(){input.focus()},260);
  }
  function closeChat(){if(!chatOpen)return;chatOpen=false;drawer.classList.remove('open');backdrop.classList.remove('open');drawer.setAttribute('aria-hidden','true');stage.classList.remove('chat-open');petBtn.focus()}
@@ -471,17 +538,22 @@ if(fine&&!rm){
  addEventListener('keydown',function(e){if(e.key==='Escape'&&chatOpen)closeChat()});
  async function sendQuestion(text){
   var q=String(text||'').trim();if(!q||busy)return;
-  busy=true;sendBtn.disabled=true;addMessage('user',q);history.push({role:'user',content:q});if(history.length>10)history=history.slice(-10);
+  if(isForgetCmd(q)){forgetAll();return}
+  busy=true;sendBtn.disabled=true;addMessage('user',q);history.push({role:'user',content:q});if(history.length>12)history=history.slice(-12);saveSession();
   ava.classList.add('thinking');modeEl.textContent='Byte is thinking...';var typingEl=addTyping();
   try{
-   var res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+   var res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,memory:facts,sessionId:sessionId})});
    var data=await res.json();if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);
    var reply=(data&&data.reply)||'Meow! Browse all 10 projects above or [download Pratik’s resume](/Pratik_Pardhi_Resume.pdf).';
-   var isFb=!data||data.source==='fallback';dot.classList.toggle('fb',isFb);modeEl.textContent=isFb?'Offline backup · Verified facts':'Powered by Groq · GPT-OSS 20B';
+   var isFb=!data||data.source==='fallback';dot.classList.toggle('fb',isFb);
    addMessage('bot',reply);history.push({role:'assistant',content:reply});
+   if(history.length>12)history=history.slice(-12);saveSession();
+   var saved=rememberFacts(data&&data.memories);
+   modeEl.textContent=(isFb?'Offline backup · Verified facts':'Powered by Groq · GPT-OSS 20B')+(facts.length?' · '+facts.length+' saved':'');
+   if(saved.length)addSysNote('🧠 Remembered: '+saved.join(' · '));
   }catch(err){
    if(typingEl.parentNode)typingEl.parentNode.removeChild(typingEl);
-   dot.classList.add('fb');modeEl.textContent='Offline backup · Verified facts';
+   dot.classList.add('fb');modeEl.textContent='Offline backup · Verified facts'+(facts.length?' · '+facts.length+' saved':'');
    addMessage('bot','Meow! Browse all 10 projects above or [download Pratik’s resume](/Pratik_Pardhi_Resume.pdf).');
   }finally{ava.classList.remove('thinking');busy=false;sendBtn.disabled=false;input.focus()}
  }
