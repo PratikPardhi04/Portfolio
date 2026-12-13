@@ -1,4 +1,4 @@
-const { buildSystemPrompt, buildFallbackReply } = require('../lib/portfolio-context');
+const { buildSystemPrompt, buildFallbackReply, isOffTopic, buildScopeReply } = require('../lib/portfolio-context');
 const {
   sanitizeMessages,
   sanitizeFacts,
@@ -144,16 +144,36 @@ module.exports = async function handler(req, res) {
     memoryCount: knownFacts.length
   });
 
+  // --- SCOPE ----------------------------------------------------------------
+  // Byte only talks about Pratik. Obviously off-topic asks are refused here,
+  // before any model call (and before the offline fallback), so the refusal is
+  // identical whether or not the Groq key is available.
+  if (isOffTopic(lastUserMsg)) {
+    res.statusCode = 200;
+    return res.end(
+      JSON.stringify({
+        reply: buildScopeReply(lastUserMsg),
+        source: 'scope',
+        memories: factList(mined),
+        memoryCount: knownFacts.length
+      })
+    );
+  }
+
   if (!apiKey) {
     res.statusCode = 200;
     return res.end(JSON.stringify(fallback('missing_api_key')));
   }
 
+  // Older off-topic turns are dropped from context so the model never sees a
+  // question it is not allowed to answer.
+  const visibleTurns = turns.filter((m) => m.role !== 'user' || !isOffTopic(m.content));
+
   const payload = {
     model,
     messages: [
       { role: 'system', content: buildSystemPrompt(payloadMemory) },
-      ...turns
+      ...visibleTurns
     ],
     temperature: 0.4,
     max_completion_tokens: 1500

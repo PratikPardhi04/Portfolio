@@ -179,5 +179,58 @@ function createMockRes() {
   assert(!memJson.reply.includes('[[MEM'), 'Reply must never leak memory markers');
   if (savedKey !== undefined) process.env.GROQ_API_KEY = savedKey;
 
+  // 8. Scope: Byte only answers things about Pratik or related to him
+  const scopeKey = process.env.GROQ_API_KEY;
+  delete process.env.GROQ_API_KEY; // deterministic: no live model call in tests
+  const pc = require(path.join(root, 'lib', 'portfolio-context.js'));
+  const scopePrompt = pc.buildSystemPrompt({});
+  assert(scopePrompt.includes('TOPIC SCOPE'), 'System prompt must declare the hard topic-scope rule');
+  assert(/Out of scope/i.test(scopePrompt), 'System prompt must list out-of-scope topics');
+
+  for (const off of [
+    "What's the capital of France?",
+    'Tell me a joke',
+    'Write me a poem about the sea',
+    'How do I reverse a linked list?',
+    'What is 2 + 2?',
+    'Will it rain in Mumbai tomorrow?'
+  ]) {
+    assert(pc.isOffTopic(off), `Expected off-topic: ${off}`);
+  }
+
+  for (const on of [
+    'Tell me about yourself.',
+    'Show me your best projects.',
+    'What technologies do you use?',
+    'Tell me about your latest projects.',
+    'How can I contact you?',
+    'Can I see your resume and education?',
+    'Does Pratik know Python?',
+    'How can you help me?',
+    'Write a poem about Pratik'
+  ]) {
+    assert(!pc.isOffTopic(on), `Expected in-scope: ${on}`);
+  }
+
+  const resScope = createMockRes();
+  await chatHandler(
+    { method: 'POST', body: { messages: [{ role: 'user', content: "What's the capital of France?" }] } },
+    resScope
+  );
+  assert.strictEqual(resScope.statusCode, 200, 'Scope refusal should still be a 200');
+  const scopeJson = JSON.parse(resScope.body);
+  assert.strictEqual(scopeJson.source, 'scope', 'Off-topic messages must be refused by the scope gate');
+  assert(/Pratik/.test(scopeJson.reply), 'Scope refusal must redirect the visitor to Pratik topics');
+  assert(Array.isArray(scopeJson.memories), 'Scope refusal must keep the memories payload shape');
+
+  const resOnTopic = createMockRes();
+  await chatHandler(
+    { method: 'POST', body: { messages: [{ role: 'user', content: 'How can I contact you?' }] } },
+    resOnTopic
+  );
+  const onTopicJson = JSON.parse(resOnTopic.body);
+  assert.notStrictEqual(onTopicJson.source, 'scope', 'On-topic questions must not hit the scope gate');
+  if (scopeKey !== undefined) process.env.GROQ_API_KEY = scopeKey;
+
   console.log('All portfolio and API checks passed!');
 })();
