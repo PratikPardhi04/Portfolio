@@ -57,13 +57,14 @@ function createMockRes() {
   assert(!html.includes('GROQ_API_KEY'), 'Frontend must never reference GROQ_API_KEY');
 
   for (const prompt of [
-    'Tell me about yourself.',
-    'Show me your best projects.',
-    'What technologies do you use?',
-    'Tell me about your latest projects.',
-    'How can I contact you?'
+    'Tell me about Pratik.',
+    'Show me Pratik’s best projects.',
+    'What technologies does Pratik use?',
+    'Tell me about Pratik’s latest projects.',
+    'How can I contact Pratik?'
   ]) {
     assert(html.includes(prompt), `Missing suggested prompt: ${prompt}`);
+    assert(projHtml.includes(prompt), `Missing suggested prompt on projects page: ${prompt}`);
   }
 
   // 3. Test API method rejection (GET -> 405)
@@ -80,11 +81,11 @@ function createMockRes() {
   const prevKey = process.env.GROQ_API_KEY;
   delete process.env.GROQ_API_KEY;
   const queries = [
-    'Tell me about yourself.',
-    'Show me your best projects.',
-    'What technologies do you use?',
-    'Tell me about your latest projects.',
-    'How can I contact you?',
+    'Tell me about Pratik.',
+    'Show me Pratik’s best projects.',
+    'What technologies does Pratik use?',
+    'Tell me about Pratik’s latest projects.',
+    'How can I contact Pratik?',
     'Can I see your resume and education?'
   ];
   for (const q of queries) {
@@ -118,7 +119,7 @@ function createMockRes() {
   const apiRes = await fetch(`http://127.0.0.1:${port}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messages: [{ role: 'user', content: 'Tell me about your latest projects.' }] })
+    body: JSON.stringify({ messages: [{ role: 'user', content: 'Tell me about Pratik’s latest projects.' }] })
   });
   assert.strictEqual(apiRes.status, 200);
   const apiJson = await apiRes.json();
@@ -199,6 +200,11 @@ function createMockRes() {
   }
 
   for (const on of [
+    'Tell me about Pratik.',
+    'Show me Pratik’s best projects.',
+    'What technologies does Pratik use?',
+    'Tell me about Pratik’s latest projects.',
+    'How can I contact Pratik?',
     'Tell me about yourself.',
     'Show me your best projects.',
     'What technologies do you use?',
@@ -225,7 +231,7 @@ function createMockRes() {
 
   const resOnTopic = createMockRes();
   await chatHandler(
-    { method: 'POST', body: { messages: [{ role: 'user', content: 'How can I contact you?' }] } },
+    { method: 'POST', body: { messages: [{ role: 'user', content: 'How can I contact Pratik?' }] } },
     resOnTopic
   );
   const onTopicJson = JSON.parse(resOnTopic.body);
